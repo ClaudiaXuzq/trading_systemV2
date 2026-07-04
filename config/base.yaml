@@ -1,0 +1,43 @@
+# ============================================================
+# 所有币种的默认参数，各币种yaml只需写与此处不同的部分
+# ============================================================
+
+# ── 交易信号：双均线交叉 ──
+wma_short_period: 10 # 短期WMA周期（根K线数）
+wma_long_period: 1500 # 长期WMA周期（根K线数）
+
+# ── 特征工程 ──
+atr_period: 14 # ATR计算周期
+vol_zscore_lookback: 20 # 成交量Z-score的滚动窗口
+
+# ── LSTM数据构造 ──
+window_size: 64 # 输入序列长度（64根bar = 32小时）
+min_hold_bars: 3 # 持仓至少N根bar才生成标签，过滤噪声交易
+profit_threshold: 0.005 # 触发止盈标签的最低pnl（0.5%）
+lambda_dd: 1.0 # 回撤惩罚系数，越大对回撤越敏感
+train_split: 0.70 # 训练集比例
+valid_split: 0.15 # 验证集比例，剩余0.15为测试集
+
+# ── 模型架构 ──
+hidden_dim:
+  64 # LSTM 隐藏层维度
+  # 当前为固定值，待第二阶段消融实验确定
+  # 候选值：32 / 64 / 128 / 256
+num_layers: 2 # LSTM层数
+dropout: 0.2 # Dropout比例
+
+# ── 训练超参
+num_epochs: 100 # 最大训练轮数
+learning_rate: 0.001 # Adam学习率
+batch_size: 256 # 训练批大小
+patience: 50 # early stopping 容忍轮数
+lr_patience: 10 # ReduceLROnPlateau 触发轮数
+
+# ── 风控 ──
+position_size: 200 # 每笔固定仓位（USDT）
+
+# ── 模型退化检测 ──
+std_threshold: 0.001 # p_exit标准差低于此值视为塌缩
+near_zero_threshold: 0.01 # p_exit < 此值视为近零
+near_one_threshold: 0.99 # p_exit > 此值视为近一
+fraction_threshold: 0.80 # 近零或近一的样本占比超过此值触发警告

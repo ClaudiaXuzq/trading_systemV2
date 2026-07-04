@@ -1,0 +1,5 @@
+# 当前XRP参数与base完全一致，文件留空备用
+# 未来调参在这里写，例如：
+# num_layers: 2
+# window_size: 48
+label_margin: 0.003
